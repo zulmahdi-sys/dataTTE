@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#006837">
+  <title>Permohonan Sertifikat Elektronik OSD BSSN - UIN Ar-Raniry</title>
+  <link id="appFavicon" rel="icon" type="image/png">
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #17231d;
+      background: #f3f7f4;
+      font-synthesis: none;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    .topbar { background: #006837; color: #fff; border-bottom: 4px solid #d4af37; }
+    .topbar-inner, main, footer { width: min(100% - 32px, 1100px); margin: 0 auto; }
+    .topbar-inner { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 12px; color: inherit; text-decoration: none; }
+    .brand-logo { width: 44px; height: 44px; object-fit: contain; background: #fff; border-radius: 50%; padding: 3px; }
+    .brand-title { margin: 0; font-size: 15px; line-height: 1.25; }
+    .brand-subtitle { margin: 3px 0 0; color: #d7eee1; font-size: 12px; }
+    .nav-actions, .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+    main { flex: 1; padding: 26px 0 36px; }
+    .hero { padding: 26px; border-radius: 16px; background: linear-gradient(115deg,#004d29,#008148); color: #fff; margin-bottom: 20px; }
+    .hero h2 { margin: 0 0 10px; font-size: clamp(20px,4vw,30px); line-height: 1.2; }
+    .hero p { margin: 0; color: #e4f5ea; line-height: 1.6; }
+    .card { background: #fff; border: 1px solid #dce5df; border-radius: 16px; box-shadow: 0 8px 26px #18362412; overflow: hidden; }
+    .card-heading { padding: 16px 20px; background: #f7faf8; border-bottom: 1px solid #e1e9e4; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .card-heading h2, .card-heading h3 { margin: 0; color: #004d29; font-size: 17px; }
+    .form-grid { padding: 20px; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+    .field { min-width: 0; }
+    .field.wide { grid-column: 1 / -1; }
+    label { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 700; }
+    input, select { width: 100%; padding: 11px 12px; border: 1px solid #cbd6ce; border-radius: 9px; background: #fff; }
+    input:focus, select:focus { outline: 3px solid #00683722; border-color: #006837; }
+    .field-label-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .field-label-row label { margin-bottom: 6px; }
+    .button.small { padding: 5px 9px; font-size: 12px; }
+    .form-footer { padding: 16px 20px; border-top: 1px solid #edf1ee; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+    .muted { color: #66746b; font-size: 12px; line-height: 1.5; }
+    .button { border: 0; border-radius: 9px; padding: 10px 14px; font-weight: 700; color: #fff; background: #006837; }
+    .button:hover { background: #004d29; }
+    .button:disabled { opacity: .6; cursor: wait; }
+    .button.gold { color: #183321; background: #e6c64e; }
+    .button.light { background: #edf2ee; color: #26372c; }
+    .button.red { background: #b42318; }
+    .hidden { display: none !important; }
+    .toolbar { padding: 14px 18px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+    .toolbar input { max-width: 320px; }
+    .table-wrap { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; }
+    .data-table { min-width: 760px; text-align: left; }
+    th, td { padding: 11px 12px; border-bottom: 1px solid #e7ece8; vertical-align: top; }
+    th { background: #f5f8f6; color: #536258; font-size: 11px; text-transform: uppercase; }
+    td { font-size: 13px; overflow-wrap: anywhere; }
+    .letter-wrap { overflow-x: auto; padding: 0 0 24px; }
+    .letter { width: min(100%, 794px); min-height: 1123px; margin: 0 auto; padding: 62px 68px; background: #fff; color: #000; box-shadow: 0 8px 28px #12281b20; font: 16px/1.45 "Times New Roman",serif; }
+    .letterhead { display: flex; align-items: center; gap: 16px; text-align: center; }
+    .letter-logo { width: 82px; height: 82px; object-fit: contain; flex: 0 0 auto; }
+    .letterhead-text { flex: 1; }
+    .letterhead-text strong { display: block; font-size: 16px; }
+    .letterhead-text div { font-size: 12px; }
+    .letter-rule { height: 5px; border-top: 3px solid #000; border-bottom: 1px solid #000; margin: 10px 0 22px; }
+    .letter-title { margin: 20px 0; text-align: center; text-decoration: underline; font-weight: 700; }
+    .letter-table { margin: 8px 0 16px 14px; }
+    .letter-table td { border: 0; padding: 2px 3px; font: 16px/1.35 "Times New Roman",serif; }
+    .letter-table td:first-child { width: 150px; }
+    .sign { width: 44%; margin: 30px 0 0 auto; }
+    .sign-name { margin-top: 68px; font-weight: bold; text-decoration: underline; }
+    footer { padding: 16px 0 20px; text-align: center; color: #64736a; font-size: 12px; }
+    #toastContainer { position: fixed; z-index: 20; top: 16px; right: 16px; display: grid; gap: 8px; width: min(360px,calc(100vw - 32px)); }
+    .toast { padding: 12px 14px; border-radius: 9px; box-shadow: 0 4px 16px #0002; color: #fff; font-size: 13px; line-height: 1.4; }
+    .toast.success { background: #16794b; }
+    .toast.error { background: #b42318; }
+    .toast.warning { background: #8a5a00; }
+    .toast.info { background: #34443a; }
+    .modal { position: fixed; z-index: 30; inset: 0; display: grid; place-items: center; padding: 16px; background: #0008; }
+    .modal-card { width: min(100%,400px); background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 16px 45px #0003; }
+    .modal-content { padding: 20px; display: grid; gap: 14px; }
+    @media (max-width: 640px) {
+      .topbar-inner { padding: 10px 0; align-items: flex-start; }
+      .brand-logo { width: 38px; height: 38px; }
+      .brand-title { font-size: 12px; }
+      .brand-subtitle { font-size: 10px; }
+      .topbar-inner, main, footer { width: min(100% - 22px,1100px); }
+      .hero { padding: 20px; }
+      .form-grid { grid-template-columns: 1fr; padding: 16px; }
+      .field.wide { grid-column: auto; }
+      .form-footer { align-items: stretch; flex-direction: column; padding: 16px; }
+      .letter { width: 760px; min-height: 0; padding: 46px; }
+    }
+    @media print {
+      body * { visibility: hidden !important; }
+      #letterSection, #letterSection * { visibility: visible !important; }
+      #letterSection { display: block !important; position: absolute; inset: 0; width: 100%; }
+      #letterActions, header, footer, #toastContainer { display: none !important; }
+      main { width: 100%; margin: 0; padding: 0; }
+      .letter-wrap { overflow: visible; padding: 0; }
+      .letter { width: 100%; min-height: 0; margin: 0; padding: 0; box-shadow: none; }
+      @page { size: A4; margin: 12mm; }
+    }
+  </style>
+</head>
+<body>
+  <div id="toastContainer" aria-live="polite"></div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#" onclick="showSection('formSection'); return false;">
+        <img class="brand-logo app-logo" alt="Logo UIN Ar-Raniry">
+        <div>
+          <h1 class="brand-title">UIN AR-RANIRY BANDA ACEH</h1>
+          <p class="brand-subtitle">Layanan Sertifikat Elektronik OSD BSSN</p>
+        </div>
+      </a>
+      <nav class="nav-actions" aria-label="Navigasi">
+        <button class="button" type="button" onclick="showSection('formSection')">Permohonan Rekomendasi</button>
+        <button class="button" type="button" onclick="showSection('participantSection')">Lapor yang Sudah Mendaftar TTE</button>
+        <button class="button gold" type="button" onclick="openAdminModal()">Admin</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="formSection">
+      <div class="hero">
+        <h2>Permohonan Penerbitan Sertifikat Elektronik OSD BSSN</h2>
+        <p>Lengkapi biodata sesuai dokumen kepegawaian. Setelah data berhasil dikirim, surat rekomendasi dapat dicetak atau disimpan sebagai PDF.</p>
+      </div>
+      <div class="card">
+        <div class="card-heading">
+          <h2>Form Pengisian Biodata Pemohon</h2>
+          <span class="muted">Semua kolom wajib diisi</span>
+        </div>
+        <form id="permohonanForm">
+          <div class="form-grid">
+            <div class="field wide"><label for="nama">Nama Lengkap &amp; Gelar</label><input id="nama" name="nama" required maxlength="200" autocomplete="name"></div>
+            <div class="field"><label for="nip">NIP</label><input id="nip" name="nip" required maxlength="30" inputmode="numeric"></div>
+            <div class="field"><label for="nik">NIK (KTP)</label><input id="nik" name="nik" required maxlength="16" minlength="16" pattern="[0-9]{16}" inputmode="numeric"></div>
+            <div class="field"><label for="pangkat">Pangkat / Golongan</label><input id="pangkat" name="pangkat" required maxlength="200"></div>
+            <div class="field"><label for="jabatan">Jabatan</label><input id="jabatan" name="jabatan" required maxlength="200"></div>
+            <div class="field">
+              <div class="field-label-row">
+                <label for="unitKerja">Unit Kerja</label>
+                <button id="refreshUnitsButton" class="button light small" type="button">Muat ulang</button>
+              </div>
+              <select id="unitKerja" name="unitKerja" required disabled>
+                <option value="">Memuat daftar unit kerja...</option>
+              </select>
+              <span class="muted">Daftar unit dikelola admin melalui spreadsheet.</span>
+            </div>
+            <div class="field"><label for="instansi">Instansi</label><input id="instansi" name="instansi" required maxlength="200" value="Universitas Islam Negeri Ar-Raniry Banda Aceh"></div>
+            <div class="field"><label for="kota">Kota / Kabupaten</label><input id="kota" name="kota" required maxlength="100" value="Banda Aceh"></div>
+            <div class="field"><label for="provinsi">Provinsi</label><input id="provinsi" name="provinsi" required maxlength="100" value="Aceh"></div>
+            <div class="field"><label for="email">Alamat Email UIN Ar-Raniry</label><input id="email" name="email" type="email" required maxlength="200" autocomplete="email"></div>
+            <div class="field"><label for="telepon">No. Telepon / WhatsApp</label><input id="telepon" name="telepon" type="tel" required maxlength="40" autocomplete="tel"></div>
+          </div>
+          <div class="form-footer">
+            <span class="muted">Data permohonan disimpan pada spreadsheet yang ditentukan. Surat dapat disimpan ke Drive.</span>
+            <button id="btnSubmit" class="button" type="submit">Kirim &amp; Buat Surat Rekomendasi</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="participantSection" class="hidden">
+      <div class="hero">
+        <h2>Form Pengisian Data Peserta</h2>
+        <p>Isi data peserta yang sudah melakukan pendaftaran di PORTAL PENDAFTARAN TTE KEMENAG.</p>
+      </div>
+      <div class="card">
+        <div class="card-heading">
+          <h2>Data Peserta Terdaftar</h2>
+          <span class="muted">Isi sesuai data pendaftaran portal</span>
+        </div>
+        <form id="participantForm">
+          <div class="form-grid">
+            <div class="field wide">
+              <label for="pesertaNama">Nama Lengkap Peserta</label>
+              <input id="pesertaNama" name="namaPeserta" required maxlength="200" autocomplete="name">
+            </div>
+            <div class="field">
+              <label for="pesertaNip">NIP</label>
+              <input id="pesertaNip" name="nipPeserta" required maxlength="30" inputmode="numeric">
+            </div>
+            <div class="field">
+              <label for="pesertaJabatan">Jabatan</label>
+              <input id="pesertaJabatan" name="jabatanPeserta" required maxlength="200">
+            </div>
+            <div class="field wide">
+              <div class="field-label-row">
+                <label for="pesertaUnitKerja">Fakultas / Unit Kerja</label>
+                <button id="refreshParticipantUnitsButton" class="button light small" type="button">Muat ulang</button>
+              </div>
+              <select id="pesertaUnitKerja" name="unitKerjaPeserta" required disabled>
+                <option value="">Memuat daftar unit kerja...</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-footer">
+            <span class="muted">Data peserta akan disimpan ke spreadsheet peserta TTE.</span>
+            <button id="btnParticipantSubmit" class="button" type="submit">Kirim Data Peserta</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="letterSection" class="hidden">
+      <div id="letterActions" class="card toolbar" style="margin-bottom:18px">
+        <strong>Surat rekomendasi siap dicetak atau disimpan.</strong>
+        <div class="actions">
+          <button class="button light" type="button" onclick="backFromLetter()">Kembali</button>
+          <button class="button" type="button" onclick="printLetter()">Cetak / Simpan PDF</button>
+        </div>
+      </div>
+      <div class="letter-wrap">
+        <article id="letterContent" class="letter">
+          <div class="letterhead">
+            <img class="letter-logo app-logo" alt="Logo UIN Ar-Raniry">
+            <div class="letterhead-text">
+              <strong>KEMENTERIAN AGAMA REPUBLIK INDONESIA</strong>
+              <strong>UNIVERSITAS ISLAM NEGERI</strong>
+              <strong>AR-RANIRY BANDA ACEH</strong>
+              <div>Jl. Syeikh Abdur Rauf Kopelma Darussalam Banda Aceh</div>
+              <div>Tlp. 0651-7552921 - 7552922 | https://ar-raniry.ac.id</div>
+              <div>Email: uin@ar-raniry.ac.id</div>
+            </div>
+          </div>
+          <div class="letter-rule"></div>
+          <h2 class="letter-title">SURAT REKOMENDASI PERMOHONAN PENERBITAN<br>SERTIFIKAT ELEKTRONIK OSD BSSN</h2>
+          <p>Saya yang bertanda tangan di bawah ini:</p>
+          <table class="letter-table">
+            <tr><td>Nama</td><td>:</td><td><strong>Prof. Dr. H. Mujiburrahman M.Ag.</strong></td></tr>
+            <tr><td>NIP</td><td>:</td><td>197109082001121001</td></tr>
+            <tr><td>Jabatan</td><td>:</td><td>Rektor</td></tr>
+            <tr><td>Instansi</td><td>:</td><td>Universitas Islam Negeri Ar-Raniry Banda Aceh</td></tr>
+          </table>
+          <p>Dengan ini memberikan rekomendasi kepada:</p>
+          <table class="letter-table">
+            <tr><td>Nama</td><td>:</td><td id="s_nama">-</td></tr>
+            <tr><td>NIP</td><td>:</td><td id="s_nip">-</td></tr>
+            <tr><td>NIK</td><td>:</td><td id="s_nik">-</td></tr>
+            <tr><td>Pangkat/Gol</td><td>:</td><td id="s_pangkat">-</td></tr>
+            <tr><td>Jabatan</td><td>:</td><td id="s_jabatan">-</td></tr>
+            <tr><td>Unit Kerja</td><td>:</td><td id="s_unitKerja">-</td></tr>
+            <tr><td>Instansi</td><td>:</td><td id="s_instansi">-</td></tr>
+            <tr><td>Kota</td><td>:</td><td id="s_kota">-</td></tr>
+            <tr><td>Provinsi</td><td>:</td><td id="s_provinsi">-</td></tr>
+            <tr><td>Alamat Email</td><td>:</td><td id="s_email">-</td></tr>
+            <tr><td>No. Telepon</td><td>:</td><td id="s_telepon">-</td></tr>
+          </table>
+          <p>Untuk melakukan pendaftaran sertifikat elektronik sekaligus menjadi pemegang sertifikat elektronik yang digunakan pada:</p>
+          <table class="letter-table">
+            <tr><td>Sistem</td><td>:</td><td>Elektronik</td></tr>
+            <tr><td>Kegunaan</td><td>:</td><td>Tanda tangan</td></tr>
+          </table>
+          <p>Demikian surat rekomendasi ini saya buat, agar dapat digunakan sebagaimana mestinya.</p>
+          <div class="sign">
+            <div>Banda Aceh, <span id="s_tanggal"></span></div>
+            <div>Rektor,</div>
+            <div class="sign-name">Prof. Dr. H. Mujiburrahman M.Ag.</div>
+            <div>NIP. 197109082001121001</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="adminSection" class="hidden">
+      <div class="card">
+        <div class="card-heading">
+          <div><h2>Dashboard Admin</h2><span class="muted">Data permohonan sertifikat elektronik</span></div>
+          <div class="actions">
+            <button class="button light" type="button" onclick="loadAdminData()">Refresh</button>
+            <button class="button red" type="button" onclick="logoutAdmin()">Logout</button>
+          </div>
+        </div>
+        <div class="toolbar">
+          <strong>Total pemohon: <span id="totalDataCount">0</span></strong>
+          <input id="searchInput" type="search" placeholder="Cari nama, NIP, unit, atau email" oninput="renderAdminTable()">
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>No</th><th>Waktu Daftar</th><th>Nama &amp; NIP</th><th>Jabatan &amp; Unit</th><th>Email &amp; Telepon</th><th>Aksi</th></tr></thead>
+            <tbody id="adminTableBody"><tr><td colspan="6" class="muted">Belum memuat data.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>&copy; 2026 <strong>Universitas Islam Negeri Ar-Raniry Banda Aceh</strong> | Layanan Sertifikat Elektronik OSD BSSN</footer>
+
+  <div id="adminModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="card-heading"><h2 id="modalTitle">Login Admin</h2><button class="button light" type="button" onclick="closeAdminModal()">Tutup</button></div>
+      <form id="adminLoginForm" class="modal-content">
+        <label for="adminPasswordInput">Password Admin</label>
+        <input id="adminPasswordInput" type="password" required autocomplete="current-password">
+        <button id="btnLoginSubmit" class="button" type="submit">Masuk Dashboard</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const GAS_URL = "https://script.google.com/macros/s/AKfycbzDIBgdv4QHsYR-c1T06TrmzW68cH3GOtV6ZepVGxj_IuTTYHwsYk3rD25BmrabSFWNqQ/exec";
+    const APP_LOGO = "data:image/png;base64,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";
+    const FORM_FIELDS = ["nama", "nip", "nik", "pangkat", "jabatan", "unitKerja", "instansi", "kota", "provinsi", "email", "telepon"];
+    let adminPassword = "";
+    let allRecords = [];
+    let previousSection = "formSection";
+
+    document.querySelectorAll(".app-logo").forEach(function(image) {
+      image.src = APP_LOGO;
+    });
+    document.getElementById("appFavicon").href = APP_LOGO;
+
+    function showSection(sectionId) {
+      ["formSection", "participantSection", "letterSection", "adminSection"].forEach(function(id) {
+        document.getElementById(id).classList.toggle("hidden", id !== sectionId);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function showToast(message, type) {
+      const toast = document.createElement("div");
+      toast.className = "toast " + (type || "info");
+      toast.textContent = message;
+      document.getElementById("toastContainer").appendChild(toast);
+      window.setTimeout(function() { toast.remove(); }, 6000);
+    }
+
+    function callApi(payload) {
+      return new Promise(function(resolve, reject) {
+        if (typeof google !== "undefined" && google.script && google.script.run) {
+          google.script.run
+            .withSuccessHandler(resolve)
+            .withFailureHandler(function(error) {
+              reject(new Error(error && error.message ? error.message : "Gagal menghubungi server."));
+            })
+            .apiRequest(payload);
+          return;
+        }
+
+        fetch(GAS_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        }).then(function(response) {
+          if (!response.ok) throw new Error("Server merespons dengan status " + response.status + ".");
+          return response.json();
+        }).then(resolve).catch(reject);
+      });
+    }
+
+    async function loadUnitOptions() {
+      const selects = ["unitKerja", "pesertaUnitKerja"].map(function(id) {
+        const element = document.getElementById(id);
+        return { element: element, currentValue: element.value };
+      });
+      const buttons = ["refreshUnitsButton", "refreshParticipantUnitsButton"].map(function(id) {
+        return document.getElementById(id);
+      });
+      selects.forEach(function(select) {
+        select.element.disabled = true;
+        select.element.replaceChildren(new Option("Memuat daftar unit kerja...", ""));
+      });
+      buttons.forEach(function(button) { button.disabled = true; });
+      try {
+        const result = await callApi({ action: "getUnits" });
+        if (!result || result.status !== "success" || !Array.isArray(result.data)) {
+          throw new Error(result && result.message ? result.message : "Daftar unit kerja tidak dapat dimuat.");
+        }
+        selects.forEach(function(select) {
+          select.element.replaceChildren(new Option(
+            result.data.length ? "Pilih unit kerja..." : "Daftar unit kerja belum diisi admin",
+            ""
+          ));
+          result.data.forEach(function(unit) {
+            select.element.add(new Option(unit, unit));
+          });
+          if (result.data.indexOf(select.currentValue) !== -1) {
+            select.element.value = select.currentValue;
+          }
+          select.element.disabled = result.data.length === 0;
+        });
+      } catch (error) {
+        selects.forEach(function(select) {
+          select.element.replaceChildren(new Option("Gagal memuat daftar unit kerja", ""));
+        });
+        showToast(error.message || "Daftar unit kerja gagal dimuat.", "error");
+      } finally {
+        buttons.forEach(function(button) { button.disabled = false; });
+      }
+    }
+
+    document.getElementById("refreshUnitsButton").addEventListener("click", loadUnitOptions);
+    document.getElementById("refreshParticipantUnitsButton").addEventListener("click", loadUnitOptions);
+
+    function getFormData() {
+      const data = {};
+      FORM_FIELDS.forEach(function(field) {
+        data[field] = document.getElementById(field).value.trim();
+      });
+      return data;
+    }
+
+    function populateLetter(data) {
+      FORM_FIELDS.forEach(function(field) {
+        document.getElementById("s_" + field).textContent = data[field] || "-";
+      });
+      document.getElementById("s_tanggal").textContent = new Intl.DateTimeFormat("id-ID", {
+        day: "numeric", month: "long", year: "numeric"
+      }).format(new Date());
+    }
+
+    document.getElementById("permohonanForm").addEventListener("submit", async function(event) {
+      event.preventDefault();
+      const button = document.getElementById("btnSubmit");
+      button.disabled = true;
+      button.textContent = "Mengirim data...";
+      try {
+        const data = getFormData();
+        const result = await callApi(Object.assign({ action: "submit" }, data));
+        if (!result || result.status !== "success") {
+          throw new Error(result && result.message ? result.message : "Data gagal disimpan.");
+        }
+        populateLetter(data);
+        previousSection = "formSection";
+        showSection("letterSection");
+        this.reset();
+        document.getElementById("instansi").value = "Universitas Islam Negeri Ar-Raniry Banda Aceh";
+        document.getElementById("kota").value = "Banda Aceh";
+        document.getElementById("provinsi").value = "Aceh";
+        showToast(result.message || "Data permohonan berhasil disimpan.", result.warning ? "warning" : "success");
+      } catch (error) {
+        showToast(error.message || "Permohonan gagal dikirim.", "error");
+      } finally {
+        button.disabled = false;
+        button.textContent = "Kirim & Buat Surat Rekomendasi";
+      }
+    });
+
+    document.getElementById("participantForm").addEventListener("submit", async function(event) {
+      event.preventDefault();
+      const button = document.getElementById("btnParticipantSubmit");
+      button.disabled = true;
+      button.textContent = "Mengirim...";
+      try {
+        const result = await callApi({
+          action: "submitParticipant",
+          namaPeserta: document.getElementById("pesertaNama").value.trim(),
+          nipPeserta: document.getElementById("pesertaNip").value.trim(),
+          jabatanPeserta: document.getElementById("pesertaJabatan").value.trim(),
+          unitKerjaPeserta: document.getElementById("pesertaUnitKerja").value
+        });
+        if (!result || result.status !== "success") {
+          throw new Error(result && result.message ? result.message : "Data peserta gagal disimpan.");
+        }
+        this.reset();
+        showToast(result.message || "Data peserta berhasil disimpan.", "success");
+      } catch (error) {
+        showToast(error.message || "Data peserta gagal disimpan.", "error");
+      } finally {
+        button.disabled = false;
+        button.textContent = "Kirim Data Peserta";
+      }
+    });
+
+    function backFromLetter() {
+      showSection(previousSection);
+    }
+
+    function printLetter() {
+      window.print();
+    }
+
+    function openAdminModal() {
+      if (adminPassword) {
+        showSection("adminSection");
+        loadAdminData();
+        return;
+      }
+      document.getElementById("adminModal").classList.remove("hidden");
+      document.getElementById("adminPasswordInput").focus();
+    }
+
+    function closeAdminModal() {
+      document.getElementById("adminModal").classList.add("hidden");
+    }
+
+    document.getElementById("adminLoginForm").addEventListener("submit", async function(event) {
+      event.preventDefault();
+      const button = document.getElementById("btnLoginSubmit");
+      const password = document.getElementById("adminPasswordInput").value;
+      button.disabled = true;
+      button.textContent = "Memverifikasi...";
+      try {
+        const result = await callApi({ action: "login", password: password });
+        if (!result || result.status !== "success") {
+          throw new Error(result && result.message ? result.message : "Login admin gagal.");
+        }
+        adminPassword = password;
+        document.getElementById("adminPasswordInput").value = "";
+        closeAdminModal();
+        showSection("adminSection");
+        await loadAdminData();
+        showToast("Login admin berhasil.", "success");
+      } catch (error) {
+        showToast(error.message || "Login admin gagal.", "error");
+      } finally {
+        button.disabled = false;
+        button.textContent = "Masuk Dashboard";
+      }
+    });
+
+    async function loadAdminData() {
+      const body = document.getElementById("adminTableBody");
+      body.replaceChildren();
+      const loading = document.createElement("tr");
+      const loadingCell = document.createElement("td");
+      loadingCell.colSpan = 6;
+      loadingCell.textContent = "Memuat data...";
+      loading.appendChild(loadingCell);
+      body.appendChild(loading);
+      try {
+        const result = await callApi({ action: "getData", password: adminPassword });
+        if (!result || result.status !== "success" || !Array.isArray(result.data)) {
+          throw new Error(result && result.message ? result.message : "Data admin tidak dapat dimuat.");
+        }
+        allRecords = result.data;
+        renderAdminTable();
+      } catch (error) {
+        body.replaceChildren();
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
+        cell.colSpan = 6;
+        cell.textContent = error.message || "Gagal memuat data.";
+        row.appendChild(cell);
+        body.appendChild(row);
+        showToast(error.message || "Gagal memuat data.", "error");
+      }
+    }
+
+    function renderAdminTable() {
+      const body = document.getElementById("adminTableBody");
+      const keyword = document.getElementById("searchInput").value.trim().toLocaleLowerCase("id");
+      const filtered = allRecords.filter(function(record) {
+        return [record.nama, record.nip, record.unitKerja, record.email]
+          .some(function(value) { return String(value || "").toLocaleLowerCase("id").includes(keyword); });
+      });
+      document.getElementById("totalDataCount").textContent = String(allRecords.length);
+      body.replaceChildren();
+
+      if (filtered.length === 0) {
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
+        cell.colSpan = 6;
+        cell.textContent = "Tidak ada data yang ditemukan.";
+        row.appendChild(cell);
+        body.appendChild(row);
+        return;
+      }
+
+      filtered.forEach(function(record, index) {
+        const row = document.createElement("tr");
+        addCell_(row, String(index + 1));
+        addCell_(row, record.timestamp || "-");
+        addCell_(row, (record.nama || "-") + "\nNIP: " + (record.nip || "-"));
+        addCell_(row, (record.jabatan || "-") + "\n" + (record.unitKerja || "-"));
+        addCell_(row, (record.email || "-") + "\n" + (record.telepon || "-"));
+        const actionCell = document.createElement("td");
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "button";
+        button.textContent = "Lihat Surat";
+        button.addEventListener("click", function() {
+          populateLetter(record);
+          previousSection = "adminSection";
+          showSection("letterSection");
+        });
+        actionCell.appendChild(button);
+        row.appendChild(actionCell);
+        body.appendChild(row);
+      });
+    }
+
+    function addCell_(row, value) {
+      const cell = document.createElement("td");
+      cell.textContent = value;
+      cell.style.whiteSpace = "pre-line";
+      row.appendChild(cell);
+    }
+
+    function logoutAdmin() {
+      adminPassword = "";
+      allRecords = [];
+      showSection("formSection");
+      showToast("Anda telah keluar dari dashboard admin.", "info");
+    }
+
+    loadUnitOptions();
+  </script>
+</body>
+</html>
