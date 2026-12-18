@@ -28,6 +28,31 @@
     .brand-subtitle { margin: 3px 0 0; color: #d7eee1; font-size: 12px; }
     .nav-actions, .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
     main { flex: 1; padding: 26px 0 36px; }
+    .service-switcher {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .service-button {
+      min-height: 58px;
+      border: 1px solid #cbd9cf;
+      border-radius: 12px;
+      padding: 12px 16px;
+      background: #fff;
+      color: #24523a;
+      font-weight: 700;
+      line-height: 1.25;
+      box-shadow: 0 4px 14px #1836240a;
+    }
+    .service-button:hover { border-color: #006837; background: #f4faf6; }
+    .service-button.active {
+      border-color: #006837;
+      background: #006837;
+      color: #fff;
+      box-shadow: 0 6px 16px #00683725;
+    }
+    .service-button.active:hover { background: #004d29; }
     .hero { padding: 26px; border-radius: 16px; background: linear-gradient(115deg,#004d29,#008148); color: #fff; margin-bottom: 20px; }
     .hero h2 { margin: 0 0 10px; font-size: clamp(20px,4vw,30px); line-height: 1.2; }
     .hero p { margin: 0; color: #e4f5ea; line-height: 1.6; }
@@ -61,19 +86,27 @@
     th { background: #f5f8f6; color: #536258; font-size: 11px; text-transform: uppercase; }
     td { font-size: 13px; overflow-wrap: anywhere; }
     .letter-wrap { overflow-x: auto; padding: 0 0 24px; }
-    .letter { width: min(100%, 794px); min-height: 1123px; margin: 0 auto; padding: 62px 68px; background: #fff; color: #000; box-shadow: 0 8px 28px #12281b20; font: 16px/1.45 "Times New Roman",serif; }
-    .letterhead { display: flex; align-items: center; gap: 16px; text-align: center; }
-    .letter-logo { width: 82px; height: 82px; object-fit: contain; flex: 0 0 auto; }
-    .letterhead-text { flex: 1; }
-    .letterhead-text strong { display: block; font-size: 16px; }
-    .letterhead-text div { font-size: 12px; }
-    .letter-rule { height: 5px; border-top: 3px solid #000; border-bottom: 1px solid #000; margin: 10px 0 22px; }
-    .letter-title { margin: 20px 0; text-align: center; text-decoration: underline; font-weight: 700; }
-    .letter-table { margin: 8px 0 16px 14px; }
-    .letter-table td { border: 0; padding: 2px 3px; font: 16px/1.35 "Times New Roman",serif; }
-    .letter-table td:first-child { width: 150px; }
-    .sign { width: 44%; margin: 30px 0 0 auto; }
-    .sign-name { margin-top: 68px; font-weight: bold; text-decoration: underline; }
+    .letter { width: min(100%, 794px); min-height: 1123px; margin: 0 auto; padding: 38px 58px 36px; background: #fff; color: #000; box-shadow: 0 8px 28px #12281b20; font: 13px/1.22 Arial, Helvetica, sans-serif; }
+    .letterhead { display: grid; grid-template-columns: 112px 1fr; align-items: center; min-height: 104px; text-align: center; }
+    .letter-logo { width: 102px; height: 102px; object-fit: contain; justify-self: start; }
+    .letterhead-text { line-height: 1.02; padding-right: 8px; }
+    .letterhead-text strong { display: block; font-family: Arial, Helvetica, sans-serif; }
+    .letterhead-text strong:first-child { font-size: 14pt; line-height: 1.05; }
+    .letterhead-text strong:not(:first-child) { font-size: 12pt; line-height: 1.05; }
+    .letterhead-text strong:nth-child(3) { position: static; }
+    .letterhead-text div { font-family: Arial, Helvetica, sans-serif; font-size: 9pt; line-height: 1.05; margin-top: 2px; }
+    .letter-rule { height: 5px; border-top: 2px solid #000; border-bottom: 1px solid #000; margin: 4px 0 16px; }
+    .letter-title { margin: 16px 0 14px; text-align: center; font-weight: 700; font-size: 16px; line-height: 1.25; }
+    .letter p { margin: 6px 0; }
+    .letter-table { margin: 3px 0 8px 14px; border-collapse: collapse; table-layout: fixed; }
+    .letter-table td { border: 0; padding: 1px 3px; font: 13px/1.18 Arial, Helvetica, sans-serif; vertical-align: top; }
+    .letter-table td:nth-child(1) { width: 128px; }
+    .letter-table td:nth-child(2) { width: 18px; }
+    .letter-table td:nth-child(3) { width: 510px; }
+    .letter-usage td:nth-child(1) { width: 128px; }
+    .letter-usage td:nth-child(3) { width: 510px; }
+    .sign { width: 42%; margin: 18px 0 0 auto; text-align: left; line-height: 1.35; }
+    .sign-name { margin-top: 58px; font-weight: bold; text-decoration: underline; }
     footer { padding: 16px 0 20px; text-align: center; color: #64736a; font-size: 12px; }
     #toastContainer { position: fixed; z-index: 20; top: 16px; right: 16px; display: grid; gap: 8px; width: min(360px,calc(100vw - 32px)); }
     .toast { padding: 12px 14px; border-radius: 9px; box-shadow: 0 4px 16px #0002; color: #fff; font-size: 13px; line-height: 1.4; }
@@ -89,6 +122,8 @@
       .brand-logo { width: 38px; height: 38px; }
       .brand-title { font-size: 12px; }
       .brand-subtitle { font-size: 10px; }
+      .service-switcher { grid-template-columns: 1fr; gap: 8px; margin-bottom: 16px; }
+      .service-button { min-height: 52px; }
       .topbar-inner, main, footer { width: min(100% - 22px,1100px); }
       .hero { padding: 20px; }
       .form-grid { grid-template-columns: 1fr; padding: 16px; }
@@ -103,7 +138,7 @@
       #letterActions, header, footer, #toastContainer { display: none !important; }
       main { width: 100%; margin: 0; padding: 0; }
       .letter-wrap { overflow: visible; padding: 0; }
-      .letter { width: 100%; min-height: 0; margin: 0; padding: 0; box-shadow: none; }
+      .letter { width: 100%; min-height: 0; margin: 0; padding: 8mm 12mm; box-shadow: none; }
       @page { size: A4; margin: 12mm; }
     }
   </style>
@@ -120,17 +155,24 @@
         </div>
       </a>
       <nav class="nav-actions" aria-label="Navigasi">
-        <button class="button" type="button" onclick="showSection('formSection')">Permohonan Rekomendasi</button>
-        <button class="button" type="button" onclick="showSection('participantSection')">Lapor yang Sudah Mendaftar TTE</button>
         <button class="button gold" type="button" onclick="openAdminModal()">Admin</button>
       </nav>
     </div>
   </header>
 
   <main>
+    <nav id="serviceSwitcher" class="service-switcher" aria-label="Layanan">
+      <button id="formMenuButton" class="service-button active" type="button" onclick="showSection('formSection')">
+        Permohonan Rekomendasi
+      </button>
+      <button id="participantMenuButton" class="service-button" type="button" onclick="showSection('participantSection')">
+        Lapor yang Sudah Mendaftar TTE
+      </button>
+    </nav>
+
     <section id="formSection">
       <div class="hero">
-        <h2>Permohonan Penerbitan Sertifikat Elektronik OSD BSSN</h2>
+        <h2>Permohonan Surat Rekomendasi Pengajuan Sertifikat Elektronik OSD BSSN</h2>
         <p>Lengkapi biodata sesuai dokumen kepegawaian. Setelah data berhasil dikirim, surat rekomendasi dapat dicetak atau disimpan sebagai PDF.</p>
       </div>
       <div class="card">
@@ -228,37 +270,41 @@
               <strong>UNIVERSITAS ISLAM NEGERI</strong>
               <strong>AR-RANIRY BANDA ACEH</strong>
               <div>Jl. Syeikh Abdur Rauf Kopelma Darussalam Banda Aceh</div>
-              <div>Tlp. 0651-7552921 - 7552922 | https://ar-raniry.ac.id</div>
-              <div>Email: uin@ar-raniry.ac.id</div>
+              <div>Tlp. 0651-7552921-  7552922 &nbsp;&nbsp; Fax. 065-7552922</div>
+              <div>Website : <u><span style="color:#0563c1">https://ar-raniry.ac.id</span></u> || email: <u><span style="color:#0563c1">uin@ar-raniry.ac.id</span></u></div>
             </div>
           </div>
           <div class="letter-rule"></div>
           <h2 class="letter-title">SURAT REKOMENDASI PERMOHONAN PENERBITAN<br>SERTIFIKAT ELEKTRONIK OSD BSSN</h2>
           <p>Saya yang bertanda tangan di bawah ini:</p>
           <table class="letter-table">
-            <tr><td>Nama</td><td>:</td><td><strong>Prof. Dr. H. Mujiburrahman M.Ag.</strong></td></tr>
-            <tr><td>NIP</td><td>:</td><td>197109082001121001</td></tr>
-            <tr><td>Jabatan</td><td>:</td><td>Rektor</td></tr>
-            <tr><td>Instansi</td><td>:</td><td>Universitas Islam Negeri Ar-Raniry Banda Aceh</td></tr>
+            <tr><td>1. Nama</td><td>:</td><td><strong>Prof. Dr. H. Mujiburrahman M.Ag.</strong></td></tr>
+            <tr><td>2. NIP</td><td>:</td><td>197109082001121001</td></tr>
+            <tr><td>3. NIK</td><td>:</td><td>1171040809710001</td></tr>
+            <tr><td>4. Pangkat/Gol</td><td>:</td><td>Pembina Utama (IV/e)</td></tr>
+            <tr><td>5. Jabatan</td><td>:</td><td>Rektor</td></tr>
+            <tr><td>6. Instansi</td><td>:</td><td>Universitas Islam Negeri Ar-Raniry Banda Aceh</td></tr>
+            <tr><td>7. Unit Kerja</td><td>:</td><td>Universitas Islam Negeri Ar-Raniry Banda Aceh</td></tr>
+            <tr><td>8. Alamat Email</td><td>:</td><td>mujib_net@yahoo.co.id</td></tr>
           </table>
           <p>Dengan ini memberikan rekomendasi kepada:</p>
-          <table class="letter-table">
-            <tr><td>Nama</td><td>:</td><td id="s_nama">-</td></tr>
-            <tr><td>NIP</td><td>:</td><td id="s_nip">-</td></tr>
-            <tr><td>NIK</td><td>:</td><td id="s_nik">-</td></tr>
-            <tr><td>Pangkat/Gol</td><td>:</td><td id="s_pangkat">-</td></tr>
-            <tr><td>Jabatan</td><td>:</td><td id="s_jabatan">-</td></tr>
-            <tr><td>Unit Kerja</td><td>:</td><td id="s_unitKerja">-</td></tr>
-            <tr><td>Instansi</td><td>:</td><td id="s_instansi">-</td></tr>
-            <tr><td>Kota</td><td>:</td><td id="s_kota">-</td></tr>
-            <tr><td>Provinsi</td><td>:</td><td id="s_provinsi">-</td></tr>
-            <tr><td>Alamat Email</td><td>:</td><td id="s_email">-</td></tr>
-            <tr><td>No. Telepon</td><td>:</td><td id="s_telepon">-</td></tr>
+          <table class="letter-table letter-usage">
+            <tr><td>1. Nama</td><td>:</td><td id="s_nama">-</td></tr>
+            <tr><td>2. NIP</td><td>:</td><td id="s_nip">-</td></tr>
+            <tr><td>3. NIK</td><td>:</td><td id="s_nik">-</td></tr>
+            <tr><td>4. Pangkat/Gol</td><td>:</td><td id="s_pangkat">-</td></tr>
+            <tr><td>5. Jabatan</td><td>:</td><td id="s_jabatan">-</td></tr>
+            <tr><td>6. Unit Kerja</td><td>:</td><td id="s_unitKerja">-</td></tr>
+            <tr><td>7. Instansi</td><td>:</td><td id="s_instansi">-</td></tr>
+            <tr><td>&nbsp;&nbsp;&nbsp; Kota</td><td>:</td><td id="s_kota">-</td></tr>
+            <tr><td>&nbsp;&nbsp;&nbsp; Provinsi</td><td>:</td><td id="s_provinsi">-</td></tr>
+            <tr><td>8. Alamat Email</td><td>:</td><td id="s_email">-</td></tr>
+            <tr><td>9. No. Telepon</td><td>:</td><td id="s_telepon">-</td></tr>
           </table>
           <p>Untuk melakukan pendaftaran sertifikat elektronik sekaligus menjadi pemegang sertifikat elektronik yang digunakan pada:</p>
           <table class="letter-table">
-            <tr><td>Sistem</td><td>:</td><td>Elektronik</td></tr>
-            <tr><td>Kegunaan</td><td>:</td><td>Tanda tangan</td></tr>
+            <tr><td>a. Sistem</td><td>:</td><td>Elektronik</td></tr>
+            <tr><td>b. Kegunaan</td><td>:</td><td>Tanda tangan</td></tr>
           </table>
           <p>Demikian surat rekomendasi ini saya buat, agar dapat digunakan sebagaimana mestinya.</p>
           <div class="sign">
@@ -324,6 +370,10 @@
       ["formSection", "participantSection", "letterSection", "adminSection"].forEach(function(id) {
         document.getElementById(id).classList.toggle("hidden", id !== sectionId);
       });
+      const isMainService = sectionId === "formSection" || sectionId === "participantSection";
+      document.getElementById("serviceSwitcher").classList.toggle("hidden", !isMainService);
+      document.getElementById("formMenuButton").classList.toggle("active", sectionId === "formSection");
+      document.getElementById("participantMenuButton").classList.toggle("active", sectionId === "participantSection");
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
